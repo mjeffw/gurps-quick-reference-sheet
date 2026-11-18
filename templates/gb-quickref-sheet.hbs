@@ -387,7 +387,7 @@
               {{#if (and system.equippedparry (not (eq system.equippedparry '–')))}}
                 <div class='gb-value rollable {{ifThen system.defenses.parry.bonus "with-bonus" ""}}' data-path='parry'
                   data-otf='Parry'>
-                  {{system.equippedparry}}{{#if system.equippedparryisfencing}}F{{/if}}
+                  {{system.equippedparry}}{{#if system.equippedparryisfencing}}F{{/if}}{{#if system.equippedparryisunbalanced}}U{{/if}}
                 </div>
                 {{#if system.defenses.parry.bonus}}
                   <div class='gb-value gb-bonus rollable'

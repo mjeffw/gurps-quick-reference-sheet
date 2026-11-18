@@ -554,6 +554,7 @@ select#move-mode {
   background: none;
   background-color: var(--gb-backgroundColorModifier);
   border: none;
+  text-indent: 0;
 }
 
 .gb-quickref-sheet .gmod:hover,
