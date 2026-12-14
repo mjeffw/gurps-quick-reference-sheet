@@ -197,6 +197,23 @@
       {{/unless}}
 
       {{#unless (empty system.skills)}}
+        {{#*inline "gb-skill-entry"}}
+          <li>
+            <span class='{{rollable level}}' data-name='{{name}}' data-key='system.skills.{{@key}}'
+              data-otf='Sk:"{{name}}"'>
+              {{{gurpslink this.name}}}-{{this.level}}
+            </span>
+            {{#if pageref}}<span class='pageref-text'>({{{pdflinkext this}}})</span>{{/if}}
+            {{#if notes}}<br /><span class='pageref-text'>{{{gurpslinkbr notes}}}</span>{{/if}}
+            {{#if contains}}
+              <ul>
+                {{#each contains}}
+                  {{> gb-skill-entry this}}
+                {{/each}}
+              </ul>
+            {{/if}}
+          </li>
+        {{/inline}}
         <div id='gb-skills'>
           <h2>Skills</h2>
           <ul>
@@ -213,23 +230,7 @@
                   <em>{{name}}</em>
                   <ul>
                     {{#each contains}}
-                      <li>
-                        <span class='{{rollable level}}' data-name='{{name}}' data-key='system.skills.{{@key}}'
-                          data-otf='Sk:"{{name}}"'>
-                          {{{gurpslink this.name}}}-{{this.level}}
-                        </span>
-                        {{#if pageref}}<span class='pageref-text'>({{{pdflinkext this}}})</span>{{/if}}
-                        {{#each contains}}
-                          and
-                          <span class='{{rollable level}}' data-name='{{name}}' data-key='system.skills.{{@key}}'
-                            data-otf='Sk:"{{name}}"'>
-                            {{{gurpslink this.name}}}-{{this.level}}
-                          </span>
-                          {{#if pageref}}<span class='pageref-text'>({{{pdflinkext this}}})</span>{{/if}}
-                          {{#if notes}}<br /><span class='pageref-text'>{{{gurpslinkbr notes}}}</span>{{/if}}
-                        {{/each}}
-                        {{#if notes}}<br /><span class='pageref-text'>{{{gurpslinkbr notes}}}</span>{{/if}}
-                      </li>
+                      {{> gb-skill-entry this}}
                     {{/each}}
                   </ul>
                 {{/if}}

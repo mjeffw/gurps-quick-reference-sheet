@@ -55,6 +55,11 @@
   --gb-backgroundColorRollable: gold;
   --gb-backgroundColorRollableActive: rgb(155, 115, 0);
 
+  --gb-colorModifierPositive: rgb(210, 232, 223);
+  --gb-colorModifierPositiveHover: rgb(180, 210, 193);
+  --gb-colorModifierNegative: rgb(241, 216, 205);
+  --gb-colorModifierNegativeHover: rgb(220, 190, 175);
+
   /* Typography */
   --gb-fontHeading: HeadingFont, Roboto, sans-serif;
   --gb-fontBody: BestiaryText, Roboto, sans-serif;
@@ -107,9 +112,9 @@
     rgba(0, 0, 0, 0) 80%
   );
   --gb-pageRefMargins: 15px 0 15px 0;
-  --gb-backgroundColorModActive: salmon;
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 25%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 65%, transparent);
+  --gb-backgroundColorModActive: rgb(255, 215, 0);
+  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 40%, transparent);
+  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 85%, transparent);
 }
 
 .gb-quick-reference.bugstiary {
@@ -515,16 +520,10 @@ select#move-mode {
   margin-bottom: 0.25em;
 }
 
-.gb-quickref-sheet #gb-abilities .glinkmod,
-.gb-quickref-sheet #gb-abilities .gurpslink {
-  background-color: rgb(255 165 0 / 25%) !important;
-}
-
 .gb-quickref-sheet #gb-abilities .glinkmod:hover,
 .gb-quickref-sheet #gb-abilities .gurpslink:hover {
-  background-color: var(--gb-backgroundColorModifier) !important;
+  background-color: var(--gb-backgroundColorModHover);
   border: none;
-  padding: 0;
   margin: 0;
 }
 
@@ -549,12 +548,16 @@ select#move-mode {
 
 .gb-quickref-sheet .gmod,
 .gb-quickref-sheet .gga-app.glinkmod,
-.gb-quickref-sheet .gga-app.gurpslink {
+.gb-quickref-sheet .gga-app.gurpslink,
+.gb-quickref-sheet .gga-app.glinkmodplus,
+.gb-quickref-sheet .gga-app.glinkmodminus {
   border-radius: var(--gb-borderRadius);
   background: none;
   background-color: var(--gb-backgroundColorModifier);
   border: none;
   text-indent: 0;
+  padding: 0 2px;
+  font-weight: inherit;
 }
 
 .gb-quickref-sheet .gmod:hover,
@@ -562,6 +565,7 @@ select#move-mode {
 .gb-quickref-sheet .gga-app.gurpslink:hover {
   border: none;
   background-color: var(--gb-backgroundColorModHover);
+  cursor: pointer;
 }
 
 .gb-quickref-sheet .gmod:active,
@@ -570,12 +574,33 @@ select#move-mode {
   background-color: var(--gb-backgroundColorModActive);
 }
 
+.gb-quickref-sheet .gga-app.glinkmodplus,
+.gb-quickref-sheet .gga-app.glinkmodminus {
+  color: var(--gb-colorPrimaryText);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodplus {
+  background-color: color-mix(in srgb, var(--gb-colorModifierPositive) 65%, transparent);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodplus:hover {
+  background-color: color-mix(in srgb, var(--gb-colorModifierPositive) 98%, transparent);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodminus {
+  background-color: color-mix(in srgb, var(--gb-colorModifierNegative) 65%, transparent);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodminus:hover {
+  background-color: color-mix(in srgb, var(--gb-colorModifierNegative) 98%, transparent);
+}
+
 .gb-quickref-sheet .rollable {
   border-bottom: var(--gb-borderWidthRollable) var(--gb-borderStyleRollable) var(--gb-colorRollableBorder);
 }
 
 .gb-quickref-sheet .rollable:hover {
-  background-color: var(--gb-backgroundColorRollable);
+  background-color: var(--gb-backgroundColorModHover);
   border-bottom: var(--gb-borderWidthRollable) var(--gb-borderStyleRollable) transparent;
   margin: 0;
   border-radius: var(--gb-borderRadius);
