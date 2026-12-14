@@ -51,14 +51,13 @@
   --gb-backgroundColorBottom: papayawhip;
   --gb-backgroundColorPopup: lightgrey;
 
-  --gb-colorRollableBorder: darkred;
-  --gb-backgroundColorRollable: gold;
-  --gb-backgroundColorRollableActive: rgb(155, 115, 0);
-
-  --gb-colorModifierPositive: rgb(210, 232, 223);
-  --gb-colorModifierPositiveHover: rgb(180, 210, 193);
-  --gb-colorModifierNegative: rgb(241, 216, 205);
-  --gb-colorModifierNegativeHover: rgb(220, 190, 175);
+  --gb-colorModifierPositive: #009e73;
+  --gb-colorModifierNegative: #d55e00;
+  --gb-colorInteractiveLink: #b8860b;
+  --gb-colorModifier: #cc79a7;
+  --gb-interactiveOpacity: 14%;
+  --gb-interactiveOpacityHover: 42%;
+  --gb-interactiveOpacityActive: 56%;
 
   /* Typography */
   --gb-fontHeading: HeadingFont, Roboto, sans-serif;
@@ -112,9 +111,6 @@
     rgba(0, 0, 0, 0) 80%
   );
   --gb-pageRefMargins: 15px 0 15px 0;
-  --gb-backgroundColorModActive: rgb(255, 215, 0);
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 40%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 85%, transparent);
 }
 
 .gb-quick-reference.bugstiary {
@@ -123,9 +119,6 @@
   --gb-imageBorderBottom: url(../assets/images/bugstiary_border_bottom.webp);
   --gb-bottomColumnTemplate: 4.7% 6.5% auto 6.5% 4.2%;
   --gb-pageRefMargins: 10px 0 15px 0;
-  --gb-backgroundColorModActive: darkgoldenrod;
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 25%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 65%, transparent);
 }
 
 .gb-quick-reference.garden {
@@ -134,9 +127,6 @@
   --gb-imageBorderBottom: url(../assets/images/garden_border_bottom.webp);
   --gb-bottomColumnTemplate: 4.7% 6.5% auto 6.5% 4.2%;
   --gb-pageRefMargins: 10px 0 15px 0;
-  --gb-backgroundColorModActive: darkgoldenrod;
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 25%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 65%, transparent);
 }
 
 .gb-quick-reference.snakes {
@@ -145,9 +135,6 @@
   --gb-imageBorderBottom: url(../assets/images/snakes_border_bottom.webp);
   --gb-bottomColumnTemplate: 2% 5.5% auto 5.5% 2%;
   --gb-pageRefMargins: 10px 0 15px 0;
-  --gb-backgroundColorModActive: darkgoldenrod;
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 25%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 65%, transparent);
 }
 
 .gb-quick-reference.warlock {
@@ -156,9 +143,6 @@
   --gb-imageBorderBottom: url(../assets/images/warlock_border_bottom.webp);
   --gb-bottomColumnTemplate: 4% 5.5% auto 5.5% 6%;
   --gb-pageRefMargins: 10px 0 15px 0;
-  --gb-backgroundColorModActive: darkgoldenrod;
-  --gb-backgroundColorModifier: color-mix(in srgb, var(--gb-backgroundColorModActive) 25%, transparent);
-  --gb-backgroundColorModHover: color-mix(in srgb, var(--gb-backgroundColorModActive) 65%, transparent);
 }
 
 /* ==== Base Styles ==== */
@@ -522,7 +506,6 @@ select#move-mode {
 
 .gb-quickref-sheet #gb-abilities .glinkmod:hover,
 .gb-quickref-sheet #gb-abilities .gurpslink:hover {
-  background-color: var(--gb-backgroundColorModHover);
   border: none;
   margin: 0;
 }
@@ -553,25 +536,49 @@ select#move-mode {
 .gb-quickref-sheet .gga-app.glinkmodminus {
   border-radius: var(--gb-borderRadius);
   background: none;
-  background-color: var(--gb-backgroundColorModifier);
+  background-color: color-mix(in srgb, var(--gb-interactiveColor) var(--gb-interactiveOpacity), transparent);
   border: none;
   text-indent: 0;
   padding: 0 2px;
   font-weight: inherit;
 }
 
+.gb-quickref-sheet .gmod,
+.gb-quickref-sheet .gga-app.glinkmod {
+  --gb-interactiveColor: var(--gb-colorModifier);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodplus {
+  --gb-interactiveColor: var(--gb-colorModifierPositive);
+}
+
+.gb-quickref-sheet .gga-app.glinkmodminus {
+  --gb-interactiveColor: var(--gb-colorModifierNegative);
+}
+
+.gb-quickref-sheet .gga-app.gurpslink,
+.gb-quickref-sheet .rollable {
+  --gb-interactiveColor: var(--gb-colorInteractiveLink);
+}
+
 .gb-quickref-sheet .gmod:hover,
 .gb-quickref-sheet .gga-app.glinkmod:hover,
-.gb-quickref-sheet .gga-app.gurpslink:hover {
+.gb-quickref-sheet .gga-app.glinkmodplus:hover,
+.gb-quickref-sheet .gga-app.glinkmodminus:hover,
+.gb-quickref-sheet .gga-app.gurpslink:hover,
+.gb-quickref-sheet .rollable:hover {
   border: none;
-  background-color: var(--gb-backgroundColorModHover);
+  background-color: color-mix(in srgb, var(--gb-interactiveColor) var(--gb-interactiveOpacityHover), transparent);
   cursor: pointer;
 }
 
 .gb-quickref-sheet .gmod:active,
 .gb-quickref-sheet .gga-app.glinkmod:active,
-.gb-quickref-sheet .gga-app.gurpslink:active {
-  background-color: var(--gb-backgroundColorModActive);
+.gb-quickref-sheet .gga-app.glinkmodplus:active,
+.gb-quickref-sheet .gga-app.glinkmodminus:active,
+.gb-quickref-sheet .gga-app.gurpslink:active,
+.gb-quickref-sheet .rollable:active {
+  background-color: color-mix(in srgb, var(--gb-interactiveColor) var(--gb-interactiveOpacityActive), transparent);
 }
 
 .gb-quickref-sheet .gga-app.glinkmodplus,
@@ -579,28 +586,13 @@ select#move-mode {
   color: var(--gb-colorPrimaryText);
 }
 
-.gb-quickref-sheet .gga-app.glinkmodplus {
-  background-color: color-mix(in srgb, var(--gb-colorModifierPositive) 65%, transparent);
-}
-
-.gb-quickref-sheet .gga-app.glinkmodplus:hover {
-  background-color: color-mix(in srgb, var(--gb-colorModifierPositive) 98%, transparent);
-}
-
-.gb-quickref-sheet .gga-app.glinkmodminus {
-  background-color: color-mix(in srgb, var(--gb-colorModifierNegative) 65%, transparent);
-}
-
-.gb-quickref-sheet .gga-app.glinkmodminus:hover {
-  background-color: color-mix(in srgb, var(--gb-colorModifierNegative) 98%, transparent);
-}
-
 .gb-quickref-sheet .rollable {
-  border-bottom: var(--gb-borderWidthRollable) var(--gb-borderStyleRollable) var(--gb-colorRollableBorder);
+  border-radius: var(--gb-borderRadius);
+  border-bottom: var(--gb-borderWidthRollable) var(--gb-borderStyleRollable)
+    color-mix(in srgb, var(--gb-colorInteractiveLink) 40%, black);
 }
 
 .gb-quickref-sheet .rollable:hover {
-  background-color: var(--gb-backgroundColorModHover);
   border-bottom: var(--gb-borderWidthRollable) var(--gb-borderStyleRollable) transparent;
   margin: 0;
   border-radius: var(--gb-borderRadius);
@@ -608,7 +600,6 @@ select#move-mode {
 }
 
 .gb-quickref-sheet .rollable:active {
-  background-color: var(--gb-backgroundColorRollableActive);
   border: none;
   margin: 0;
   border-radius: var(--gb-borderRadius);
