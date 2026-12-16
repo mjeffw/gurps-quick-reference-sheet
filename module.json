@@ -4,7 +4,7 @@
   "version": "1.3.6",
   "compatibility": {
     "minimum": "11",
-    "verified": "14.369"
+    "verified": "14.371"
   },
   "relationships": {
     "systems": [
@@ -12,8 +12,8 @@
         "id": "gurps",
         "type": "system",
         "compatibility": {
-          "minimum": "0.16.10",
-          "verified": "0.18.20"
+          "minimum": "0.18.10",
+          "verified": "0.18.28"
         }
       }
     ]

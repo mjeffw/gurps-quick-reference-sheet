@@ -228,20 +228,24 @@
 }
 
 .gb-quickref-sheet #gb-attacks ul {
-  padding: 0.5rem;
+  padding: 0;
 }
 
 .gb-quickref-sheet li.gb-attack-ranged,
 .gb-quickref-sheet li.gb-attack-melee {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: 0.2rem;
   list-style-type: none;
-  margin-left: 0.5rem;
-  text-indent: -0.5rem;
+  margin-left: 0;
 }
 
 .gb-quickref-sheet li.gb-attack > i {
   font-size: var(--gb-fontSizeSmall);
   font-weight: 400;
   color: var(--gb-colorSecondaryLabel);
+  justify-self: center;
+  padding-top: 0.35rem;
 }
 
 .gb-quickref-sheet li {
@@ -261,7 +265,7 @@
 .gb-quickref-sheet .indent3,
 .gb-quickref-sheet .indent4,
 .gb-quickref-sheet .indent5 {
-  padding: 0 !important;
+  padding: 0;
 }
 
 .gb-quickref-sheet .indent1 {
@@ -269,19 +273,19 @@
 }
 
 .gb-quickref-sheet .indent2 {
-  margin-left: calc(var(--gb-indentSize) * 2) !important;
+  margin-left: calc(var(--gb-indentSize) * 2);
 }
 
 .gb-quickref-sheet .indent3 {
-  margin-left: calc(var(--gb-indentSize) * 3) !important;
+  margin-left: calc(var(--gb-indentSize) * 3);
 }
 
 .gb-quickref-sheet .indent4 {
-  margin-left: calc(var(--gb-indentSize) * 4) !important;
+  margin-left: calc(var(--gb-indentSize) * 4);
 }
 
 .gb-quickref-sheet .indent5 {
-  margin-left: calc(var(--gb-indentSize) * 5) !important;
+  margin-left: calc(var(--gb-indentSize) * 5);
 }
 
 /* ==== Top Border ==== */

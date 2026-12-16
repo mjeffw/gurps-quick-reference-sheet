@@ -164,9 +164,15 @@
           <ul>
             {{#each this}}
               {{#if this.range}}
-                <li class='gb-attack gb-attack-ranged'><i class="fa-solid fa-bow-arrow"></i>{{> gb-attack-ranged}}</li>
+                <li class='gb-attack gb-attack-ranged'>
+                  <i class='fa-solid fa-bow-arrow' aria-hidden='true'></i>
+                  <span>{{> gb-attack-ranged}}</span>
+                </li>
               {{else}}
-                <li class='gb-attack gb-attack-melee'><i class="fa-solid fa-sword"></i>{{> gb-attack-melee}}</li>
+                <li class='gb-attack gb-attack-melee'>
+                  <i class='fa-solid fa-sword' aria-hidden='true'></i>
+                  <span>{{> gb-attack-melee}}</span>
+                </li>
               {{/if}}
             {{/each}}
           </ul>
